@@ -1,0 +1,36 @@
+<div style="text-align:center; margin-bottom:10px;">
+  <label for="molecule">Pilih Molekul: </label>
+  <select id="molecule" onchange="loadMolecule(this.value)">
+    <option value="h2o">H₂O (Air)</option>
+    <option value="ch4">CH₄ (Metana)</option>
+    <option value="co2">CO₂ (Karbondioksida)</option>
+  </select>
+</div>
+
+<div id="jsmolApplet0" style="width:400px; height:400px; margin:auto;"></div>
+
+<script src="https://chemapps.stolaf.edu/jmol/jsmol/JSmol.min.js"></script>
+<script>
+  var Info = {
+    width: 400,
+    height: 400,
+    use: "HTML5", 
+    j2sPath: "https://chemapps.stolaf.edu/jmol/jsmol/j2s",
+    script: "load https://chemapps.stolaf.edu/jmol/models/h2o.xyz; spin on;", 
+    debug: false,
+    color: "white"
+  };
+  Jmol.getApplet("jsmolApplet0", Info);
+
+  function loadMolecule(mol) {
+    let script = "";
+    if (mol === "h2o") {
+      script = "load https://chemapps.stolaf.edu/jmol/models/h2o.xyz; spin on;";
+    } else if (mol === "ch4") {
+      script = "load https://chemapps.stolaf.edu/jmol/models/ch4.xyz; spin on;";
+    } else if (mol === "co2") {
+      script = "load https://chemapps.stolaf.edu/jmol/models/co2.xyz; spin on;";
+    }
+    Jmol.script(jsmolApplet0, script);
+  }
+</script>
